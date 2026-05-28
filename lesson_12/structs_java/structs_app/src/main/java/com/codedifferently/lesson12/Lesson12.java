@@ -13,15 +13,10 @@ public class Lesson12 {
     int evenTeamScore = 0;
 
     while (evenNode != null && oddNode != null) { // "oddNode != null" is checking the edge case.
-      // Points the variables to their appropriate nodes after the first loop.
-      evenNode = evenNode.next.next;
-      int evenVal = evenNode.val;
-      oddNode = oddNode.next.next;
-      int oddVal = oddNode.val;
 
-      if (evenVal > oddVal) {
+      if (evenNode.val > oddNode.val) {
         evenTeamScore++;
-      } else if (oddVal > evenVal) {
+      } else if (oddNode.val > evenNode.val) {
         oddTeamScore++;
       } else {
         evenTeamScore++;
