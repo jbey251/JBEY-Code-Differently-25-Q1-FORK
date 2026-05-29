@@ -23,12 +23,19 @@ public class Lesson12 {
         oddTeamScore++;
       }
 
-      evenNode = evenNode.next.next;
+      // Setting up the nodes for the next loop.
+      evenNode =
+          evenNode
+              .next
+              .next; // Skips over the node in front of it an assigns the node after it to evenNode
+      // for the next loop.
       if (evenNode != null) {
-        oddNode = evenNode.next;
+        oddNode =
+            evenNode.next; // Assigns the node just after evenNode to oddNode for the next loop.
       }
     }
 
+    // Returns values based on the current standings.
     if (evenTeamScore == oddTeamScore) {
       return "Tie";
     } else if (evenTeamScore > oddTeamScore) {
