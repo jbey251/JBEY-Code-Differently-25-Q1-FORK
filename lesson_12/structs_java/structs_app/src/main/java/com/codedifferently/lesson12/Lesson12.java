@@ -12,25 +12,30 @@ public class Lesson12 {
     int oddTeamScore = 0;
     int evenTeamScore = 0;
 
-    while (evenNode != null) {
-      int evenVal = evenNode.val;
-      int oddVal = oddNode.val;
+    while (evenNode != null && oddNode != null) { // "oddNode != null" is checking the edge case.
 
-      if (evenVal > oddVal) {
+      if (evenNode.val > oddNode.val) {
         evenTeamScore++;
-      } else if (oddVal > evenVal) {
+      } else if (oddNode.val > evenNode.val) {
         oddTeamScore++;
       } else {
         evenTeamScore++;
         oddTeamScore++;
       }
 
-      evenNode = evenNode.next.next;
+      // Setting up the nodes for the next loop.
+      evenNode =
+          evenNode
+              .next
+              .next; // Skips over the node in front of it an assigns the node after it to evenNode
+      // for the next loop.
       if (evenNode != null) {
-        oddNode = evenNode.next;
+        oddNode =
+            evenNode.next; // Assigns the node just after evenNode to oddNode for the next loop.
       }
     }
 
+    // Returns values based on the current standings.
     if (evenTeamScore == oddTeamScore) {
       return "Tie";
     } else if (evenTeamScore > oddTeamScore) {
