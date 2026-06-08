@@ -7,7 +7,7 @@ public class Stack {
   // now, it's null.
 
   public Stack() {
-    this.top = null; // Sets top to null it will eventually become the tail.
+    this.top = null; // Sets top to null. It will eventually become the tail.
   }
 
   public void push(int value) {
